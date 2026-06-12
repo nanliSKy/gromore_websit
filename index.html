@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="GroMore Flutter Plugin - 功能强大的穿山甲 GroMore 聚合广告 Flutter 插件，支持多种广告形式，一站式变现解决方案">
+    <meta name="keywords" content="GroMore,Flutter,广告SDK,穿山甲,广告变现,移动广告,激励视频,开屏广告,Banner广告,信息流广告,插屏广告,Flutter插件">
+    <meta name="author" content="GroMore Flutter Plugin Team">
+    <title>GroMore Flutter Plugin - 强大的广告聚合解决方案</title>
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://your-domain.com/">
+    <meta property="og:title" content="GroMore Flutter Plugin - 强大的广告聚合解决方案">
+    <meta property="og:description" content="功能强大的穿山甲 GroMore 聚合广告 Flutter 插件，支持多种广告形式，一站式变现解决方案，收益提升30%+">
+    <meta property="og:image" content="https://your-domain.com/images/og-image.jpg">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://your-domain.com/">
+    <meta property="twitter:title" content="GroMore Flutter Plugin - 强大的广告聚合解决方案">
+    <meta property="twitter:description" content="功能强大的穿山甲 GroMore 聚合广告 Flutter 插件，支持多种广告形式，一站式变现解决方案">
+    <meta property="twitter:image" content="https://your-domain.com/images/og-image.jpg">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🚀</text></svg>">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <span class="logo">🚀</span>
+                <span class="brand-name">GroMore Flutter</span>
+            </div>
+            <div class="nav-links">
+                <a href="#features">功能特性</a>
+                <a href="#advantages">核心优势</a>
+                <a href="#demo">使用示例</a>
+                <a href="#support">技术支持</a>
+                <a href="https://github.com/nanliSKy/gromore_flutter_plugin" target="_blank" class="btn-github">GitHub</a>
+            </div>
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-background">
+            <div class="gradient-orb orb-1"></div>
+            <div class="gradient-orb orb-2"></div>
+            <div class="gradient-orb orb-3"></div>
+        </div>
+        <div class="container hero-content">
+            <div class="hero-text">
+                <div class="badge">v1.0.0 正式发布</div>
+                <h1 class="hero-title">
+                    强大的<span class="gradient-text">广告变现</span><br>
+                    解决方案
+                </h1>
+                <p class="hero-description">
+                    穿山甲 GroMore 聚合广告 Flutter 插件，支持多种广告形式和 10+ 主流广告平台。
+                    统一 SDK，快速集成，收益提升 30%+
+                </p>
+                <div class="hero-buttons">
+                    <a href="#quick-start" class="btn btn-primary">
+                        <span>快速开始</span>
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <path d="M7.5 15L12.5 10L7.5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </a>
+                    <a href="https://github.com/nanliSKy/gromore_flutter_plugin" target="_blank" class="btn btn-secondary">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+                        </svg>
+                        <span>查看源码</span>
+                    </a>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <div class="stat-value">10+</div>
+                        <div class="stat-label">广告平台</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">5</div>
+                        <div class="stat-label">广告形式</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">30%</div>
+                        <div class="stat-label">收益提升</div>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="phone-mockup">
+                    <div class="phone-frame">
+                        <div class="phone-notch"></div>
+                        <div class="phone-screen">
+                            <div class="ad-demo splash-ad">
+                                <div class="ad-content">
+                                    <div class="ad-icon">📱</div>
+                                    <h3>开屏广告</h3>
+                                    <p>高曝光 · 强品牌</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="floating-cards">
+                    <div class="float-card card-1">
+                        <span class="card-icon">💰</span>
+                        <span>收益提升</span>
+                    </div>
+                    <div class="float-card card-2">
+                        <span class="card-icon">🎯</span>
+                        <span>精准投放</span>
+                    </div>
+                    <div class="float-card card-3">
+                        <span class="card-icon">⚡</span>
+                        <span>快速集成</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">功能特性</span>
+                <h2 class="section-title">丰富的<span class="gradient-text">广告形式</span></h2>
+                <p class="section-description">支持 5 种主流广告形式，满足不同场景的变现需求</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <div class="icon-bg"></div>
+                        <span>📺</span>
+                    </div>
+                    <h3>开屏广告</h3>
+                    <p>应用启动时展示，高曝光率，强品牌效应，支持倒计时和跳过按钮</p>
+                    <div class="feature-tags">
+                        <span class="tag">高曝光</span>
+                        <span class="tag">强品牌</span>
+                    </div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <div class="icon-bg"></div>
+                        <span>🎁</span>
+                    </div>
+                    <h3>激励视频</h3>
+                    <p>用户观看完整视频获得奖励，高互动性，强转化效果，自定义奖励规则</p>
+                    <div class="feature-tags">
+                        <span class="tag">高互动</span>
+                        <span class="tag">强转化</span>
+                    </div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <div class="icon-bg"></div>
+                        <span>🎬</span>
+                    </div>
+                    <h3>插全屏广告</h3>
+                    <p>沉浸式全屏展示，支持横竖屏切换，强制展示带来高收益</p>
+                    <div class="feature-tags">
+                        <span class="tag">全屏展示</span>
+                        <span class="tag">高收益</span>
+                    </div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <div class="icon-bg"></div>
+                        <span>📊</span>
+                    </div>
+                    <h3>Banner 广告</h3>
+                    <p>固定尺寸横幅广告，常驻展示，自动刷新，稳定收益来源</p>
+                    <div class="feature-tags">
+                        <span class="tag">常驻展示</span>
+                        <span class="tag">稳定收益</span>
+                    </div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <div class="icon-bg"></div>
+                        <span>📰</span>
+                    </div>
+                    <h3>信息流广告</h3>
+                    <p>原生广告样式，融入内容流，用户体验好，支持自定义渲染</p>
+                    <div class="feature-tags">
+                        <span class="tag">原生融合</span>
+                        <span class="tag">体验好</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Advantages Section -->
+    <section id="advantages" class="advantages">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">核心优势</span>
+                <h2 class="section-title">为什么选择<span class="gradient-text">GroMore</span></h2>
+            </div>
+            <div class="advantages-grid">
+                <div class="advantage-card">
+                    <div class="advantage-icon">💰</div>
+                    <h3>收益最大化</h3>
+                    <ul>
+                        <li>多平台竞价机制</li>
+                        <li>智能流量分配</li>
+                        <li>实时 eCPM 优化</li>
+                        <li>广告填充率提升 30%+</li>
+                    </ul>
+                </div>
+                <div class="advantage-card">
+                    <div class="advantage-icon">🎯</div>
+                    <h3>一站式接入</h3>
+                    <ul>
+                        <li>统一 SDK 集成</li>
+                        <li>支持 10+ 主流广告平台</li>
+                        <li>无需对接多家 SDK</li>
+                        <li>降低 50% 开发成本</li>
+                    </ul>
+                </div>
+                <div class="advantage-card">
+                    <div class="advantage-icon">📊</div>
+                    <h3>数据透明</h3>
+                    <ul>
+                        <li>实时数据报表</li>
+                        <li>多维度数据分析</li>
+                        <li>A/B 测试支持</li>
+                        <li>精准收益预测</li>
+                    </ul>
+                </div>
+                <div class="advantage-card">
+                    <div class="advantage-icon">🛡️</div>
+                    <h3>安全合规</h3>
+                    <ul>
+                        <li>隐私合规配置</li>
+                        <li>广告质量保障</li>
+                        <li>防作弊机制</li>
+                        <li>符合各国法规要求</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Platform Support Section -->
+    <section class="platforms">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">广告平台</span>
+                <h2 class="section-title">支持<span class="gradient-text">10+</span>主流广告平台</h2>
+                <p class="section-description">一个 SDK 接入多家广告平台，收益最大化</p>
+            </div>
+            <div class="platforms-grid">
+                <div class="platform-card">
+                    <div class="platform-logo">🎯</div>
+                    <h4>穿山甲</h4>
+                    <p>Pangle</p>
+                    <span class="platform-status">✅ 支持</span>
+                </div>
+                <div class="platform-card">
+                    <div class="platform-logo">🔵</div>
+                    <h4>百度</h4>
+                    <p>Baidu</p>
+                    <span class="platform-status">✅ 支持</span>
+                </div>
+                <div class="platform-card">
+                    <div class="platform-logo">🟢</div>
+                    <h4>优量汇</h4>
+                    <p>GDT</p>
+                    <span class="platform-status">✅ 支持</span>
+                </div>
+                <div class="platform-card">
+                    <div class="platform-logo">⚡</div>
+                    <h4>快手</h4>
+                    <p>Kuaishou</p>
+                    <span class="platform-status">✅ 支持</span>
+                </div>
+                <div class="platform-card">
+                    <div class="platform-logo">🔶</div>
+                    <h4>Sigmob</h4>
+                    <p>Mobile Ads</p>
+                    <span class="platform-status">✅ 支持</span>
+                </div>
+                <div class="platform-card coming-soon">
+                    <div class="platform-logo">🌐</div>
+                    <h4>更多平台</h4>
+                    <p>More Networks</p>
+                    <span class="platform-status">🔜 即将支持</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick Start Section -->
+    <section id="quick-start" class="quick-start">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">快速开始</span>
+                <h2 class="section-title">3 步快速集成</h2>
+                <p class="section-description">简单易用的 API，5 分钟完成集成</p>
+            </div>
+            <div class="steps-container">
+                <div class="step-card">
+                    <div class="step-number">1</div>
+                    <h3>安装依赖</h3>
+                    <div class="code-block">
+                        <code>flutter pub add gromore_flutter_plugin</code>
+                        <button class="copy-btn" onclick="copyCode(this)">复制</button>
+                    </div>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">2</div>
+                    <h3>初始化 SDK</h3>
+                    <div class="code-block">
+                        <pre><code>await GromoreFlutterPlugin.instance.init(
+  const GromoreConfig(
+    appId: 'YOUR_APP_ID',
+    useMediation: true,
+    debug: true,
+  ),
+);</code></pre>
+                        <button class="copy-btn" onclick="copyCode(this)">复制</button>
+                    </div>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">3</div>
+                    <h3>展示广告</h3>
+                    <div class="code-block">
+                        <pre><code>final adId = await plugin.loadSplashAd(
+  const SplashAdRequest(
+    slotId: 'YOUR_SLOT_ID',
+  ),
+);
+await plugin.showSplashAd(adId);</code></pre>
+                        <button class="copy-btn" onclick="copyCode(this)">复制</button>
+                    </div>
+                </div>
+            </div>
+            <div class="cta-buttons">
+                <a href="https://github.com/nanliSKy/gromore_flutter_plugin" target="_blank" class="btn btn-primary btn-large">
+                    查看完整文档
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <path d="M7.5 15L12.5 10L7.5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Demo Section -->
+    <section id="demo" class="demo">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">使用示例</span>
+                <h2 class="section-title">看看<span class="gradient-text">实际效果</span></h2>
+            </div>
+            <div class="demo-grid">
+                <div class="demo-card">
+                    <div class="demo-image">
+                        <div class="demo-placeholder">
+                            <span class="demo-icon">📱</span>
+                            <p>开屏广告</p>
+                        </div>
+                    </div>
+                    <h4>启动页广告</h4>
+                    <p>应用启动时自动展示，支持倒计时和跳过功能</p>
+                </div>
+                <div class="demo-card">
+                    <div class="demo-image">
+                        <div class="demo-placeholder">
+                            <span class="demo-icon">🎬</span>
+                            <p>激励视频</p>
+                        </div>
+                    </div>
+                    <h4>视频奖励</h4>
+                    <p>用户观看完整视频获得游戏币或道具奖励</p>
+                </div>
+                <div class="demo-card">
+                    <div class="demo-image">
+                        <div class="demo-placeholder">
+                            <span class="demo-icon">📊</span>
+                            <p>Banner 广告</p>
+                        </div>
+                    </div>
+                    <h4>横幅展示</h4>
+                    <p>固定位置常驻展示，自动刷新广告内容</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Technical Features Section -->
+    <section class="tech-features">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">技术优势</span>
+                <h2 class="section-title">强大的<span class="gradient-text">技术支持</span></h2>
+            </div>
+            <div class="tech-grid">
+                <div class="tech-item">
+                    <div class="tech-icon">🚀</div>
+                    <h4>高性能</h4>
+                    <p>异步加载，不阻塞主线程</p>
+                </div>
+                <div class="tech-item">
+                    <div class="tech-icon">🔄</div>
+                    <h4>热更新</h4>
+                    <p>支持远程配置更新</p>
+                </div>
+                <div class="tech-item">
+                    <div class="tech-icon">📦</div>
+                    <h4>模块化</h4>
+                    <p>按需集成，灵活裁剪</p>
+                </div>
+                <div class="tech-item">
+                    <div class="tech-icon">🛠️</div>
+                    <h4>易调试</h4>
+                    <p>完善的日志系统</p>
+                </div>
+                <div class="tech-item">
+                    <div class="tech-icon">📱</div>
+                    <h4>跨平台</h4>
+                    <p>Android & iOS 统一 API</p>
+                </div>
+                <div class="tech-item">
+                    <div class="tech-icon">🔒</div>
+                    <h4>类型安全</h4>
+                    <p>强类型接口，减少错误</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Support Section -->
+    <section id="support" class="support">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">技术支持</span>
+                <h2 class="section-title">我们随时<span class="gradient-text">为您服务</span></h2>
+                <p class="section-description">专业的技术团队，快速响应您的需求</p>
+            </div>
+            <div class="support-grid">
+                <div class="support-card featured">
+                    <div class="support-icon">💬</div>
+                    <h3>微信咨询</h3>
+                    <p>扫码添加微信好友，获取一对一技术支持</p>
+                    <div class="qr-code">
+                        <img src="images/wechat.jpg" alt="微信二维码" class="qr-image" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="qr-placeholder" style="display: none;">
+                            <span>📱</span>
+                            <p>微信二维码</p>
+                            <small>微信号: Ayiboz</small>
+                        </div>
+                    </div>
+                    <ul class="support-list">
+                        <li>🎯 技术支持</li>
+                        <li>📚 集成指导</li>
+                        <li>🐛 问题解答</li>
+                        <li>💡 优化建议</li>
+                    </ul>
+                    <a href="#" class="btn btn-primary" onclick="alert('请使用微信扫描二维码或添加微信号: Ayiboz'); return false;">添加微信</a>
+                </div>
+                <div class="support-card">
+                    <div class="support-icon">📧</div>
+                    <h3>邮件支持</h3>
+                    <p>工作日 9:00-18:00<br>24 小时内响应</p>
+                    <div class="contact-info">
+                        <a href="mailto:nanli0709@foxmail.com" class="contact-link">nanli0709@foxmail.com</a>
+                    </div>
+                    <a href="mailto:nanli0709@foxmail.com" class="btn btn-secondary">发送邮件</a>
+                </div>
+                <div class="support-card">
+                    <div class="support-icon">🐛</div>
+                    <h3>问题反馈</h3>
+                    <p>在 GitHub 上提交 Issue<br>社区共同解决问题</p>
+                    <div class="contact-info">
+                        <a href="https://github.com/nanliSKy/gromore_flutter_plugin/issues" target="_blank" class="contact-link">GitHub Issues</a>
+                    </div>
+                    <a href="https://github.com/nanliSKy/gromore_flutter_plugin/issues" target="_blank" class="btn btn-secondary">提交 Issue</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-content">
+                <h2>准备好提升您的广告收益了吗？</h2>
+                <p>立即开始使用 GroMore Flutter Plugin，体验强大的广告变现能力</p>
+                <div class="cta-buttons">
+                    <a href="https://github.com/nanliSKy/gromore_flutter_plugin" target="_blank" class="btn btn-primary btn-large">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+                        </svg>
+                        立即开始
+                    </a>
+                    <a href="#support" class="btn btn-secondary btn-large">
+                        联系我们
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="footer-logo">
+                        <span class="logo">🚀</span>
+                        <span class="brand-name">GroMore Flutter</span>
+                    </div>
+                    <p>强大的广告聚合解决方案</p>
+                    <div class="social-links">
+                        <a href="https://github.com/nanliSKy/gromore_flutter_plugin" target="_blank" aria-label="GitHub">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-column">
+                        <h4>产品</h4>
+                        <ul>
+                            <li><a href="#features">功能特性</a></li>
+                            <li><a href="#advantages">核心优势</a></li>
+                            <li><a href="#demo">使用示例</a></li>
+                            <li><a href="https://github.com/nanliSKy/gromore_flutter_plugin" target="_blank">文档</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h4>资源</h4>
+                        <ul>
+                            <li><a href="https://github.com/nanliSKy/gromore_flutter_plugin" target="_blank">GitHub</a></li>
+                            <li><a href="https://github.com/nanliSKy/gromore_flutter_plugin/issues" target="_blank">问题反馈</a></li>
+                            <li><a href="https://www.csjplatform.com/" target="_blank">穿山甲平台</a></li>
+                            <li><a href="https://pub.dev/packages/gromore_flutter_plugin" target="_blank">Pub.dev</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h4>支持</h4>
+                        <ul>
+                            <li><a href="#support">技术支持</a></li>
+                            <li><a href="mailto:nanli0709@foxmail.com">邮件联系</a></li>
+                            <li><a href="#" onclick="alert('微信号: Ayiboz'); return false;">微信咨询</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 GroMore Flutter Plugin. All rights reserved. | MIT License</p>
+                <p>Made with ❤️ by Flutter Community</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>交互式 Demo - GroMore Flutter Plugin</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .demo-page {
+            padding: 100px 0 50px;
+            min-height: 100vh;
+            background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
+        }
+
+        .demo-simulator {
+            max-width: 800px;
+            margin: 0 auto;
+            background: var(--white);
+            border-radius: 2rem;
+            padding: 3rem;
+            box-shadow: var(--shadow-2xl);
+        }
+
+        .ad-type-selector {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .ad-type-btn {
+            padding: 1rem;
+            background: var(--gray-light);
+            border: 2px solid transparent;
+            border-radius: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .ad-type-btn:hover {
+            border-color: var(--primary);
+        }
+
+        .ad-type-btn.active {
+            background: var(--gradient-1);
+            color: var(--white);
+            border-color: var(--primary);
+        }
+
+        .demo-screen {
+            position: relative;
+            width: 100%;
+            max-width: 375px;
+            height: 667px;
+            margin: 0 auto;
+            background: linear-gradient(145deg, #2a2a3e, #1a1a2e);
+            border-radius: 2.5rem;
+            padding: 1rem;
+            box-shadow: var(--shadow-2xl);
+        }
+
+        .screen-content {
+            width: 100%;
+            height: 100%;
+            background: var(--white);
+            border-radius: 1.5rem;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .ad-display {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--gradient-1);
+            color: var(--white);
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .ad-display.hidden {
+            display: none;
+        }
+
+        .control-panel {
+            margin-top: 2rem;
+            text-align: center;
+        }
+
+        .control-btn {
+            padding: 1rem 2rem;
+            margin: 0.5rem;
+            background: var(--gradient-1);
+            color: var(--white);
+            border: none;
+            border-radius: 0.75rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .control-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .control-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .ad-info {
+            margin-top: 2rem;
+            padding: 1.5rem;
+            background: rgba(99, 102, 241, 0.1);
+            border-radius: 1rem;
+            border: 1px solid rgba(99, 102, 241, 0.2);
+        }
+
+        .ad-info h4 {
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid var(--gray-light);
+        }
+
+        .info-row:last-child {
+            border-bottom: none;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <span class="logo">🚀</span>
+                <span class="brand-name">GroMore Flutter</span>
+            </div>
+            <div class="nav-links">
+                <a href="index.html">返回首页</a>
+                <a href="https://github.com/nanliSKy/gromore_flutter_plugin" target="_blank" class="btn-github">GitHub</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="demo-page">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">交互式 Demo</span>
+                <h2 class="section-title">体验<span class="gradient-text">广告效果</span></h2>
+                <p class="section-description">选择广告类型并模拟展示效果</p>
+            </div>
+
+            <div class="demo-simulator">
+                <h3 style="margin-bottom: 1.5rem;">选择广告类型</h3>
+                <div class="ad-type-selector">
+                    <div class="ad-type-btn active" data-type="splash">
+                        <div style="font-size: 2rem; margin-bottom: 0.5rem;">📺</div>
+                        <div>开屏广告</div>
+                    </div>
+                    <div class="ad-type-btn" data-type="reward">
+                        <div style="font-size: 2rem; margin-bottom: 0.5rem;">🎁</div>
+                        <div>激励视频</div>
+                    </div>
+                    <div class="ad-type-btn" data-type="interstitial">
+                        <div style="font-size: 2rem; margin-bottom: 0.5rem;">🎬</div>
+                        <div>插全屏</div>
+                    </div>
+                    <div class="ad-type-btn" data-type="banner">
+                        <div style="font-size: 2rem; margin-bottom: 0.5rem;">📊</div>
+                        <div>Banner</div>
+                    </div>
+                </div>
+
+                <div class="demo-screen">
+                    <div class="screen-content">
+                        <div class="ad-display" id="adDisplay">
+                            <div>
+                                <div style="font-size: 4rem; margin-bottom: 1rem;">📺</div>
+                                <h2>开屏广告</h2>
+                                <p style="opacity: 0.9; margin-top: 1rem;">高曝光 · 强品牌</p>
+                                <div style="margin-top: 2rem; font-size: 3rem;" id="countdown">5</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="control-panel">
+                    <button class="control-btn" id="loadBtn">加载广告</button>
+                    <button class="control-btn" id="showBtn" disabled>展示广告</button>
+                </div>
+
+                <div class="ad-info">
+                    <h4>广告信息</h4>
+                    <div class="info-row">
+                        <span>广告类型:</span>
+                        <strong id="infoType">开屏广告</strong>
+                    </div>
+                    <div class="info-row">
+                        <span>加载状态:</span>
+                        <strong id="infoStatus">未加载</strong>
+                    </div>
+                    <div class="info-row">
+                        <span>eCPM:</span>
+                        <strong id="infoEcpm">--</strong>
+                    </div>
+                    <div class="info-row">
+                        <span>广告平台:</span>
+                        <strong id="infoPlatform">--</strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const adTypes = {
+            splash: {
+                icon: '📺',
+                name: '开屏广告',
+                desc: '高曝光 · 强品牌',
+                hasCountdown: true
+            },
+            reward: {
+                icon: '🎁',
+                name: '激励视频',
+                desc: '观看视频获得奖励',
+                hasCountdown: false
+            },
+            interstitial: {
+                icon: '🎬',
+                name: '插全屏广告',
+                desc: '全屏沉浸式体验',
+                hasCountdown: false
+            },
+            banner: {
+                icon: '📊',
+                name: 'Banner 广告',
+                desc: '固定位置常驻展示',
+                hasCountdown: false
+            }
+        };
+
+        let currentType = 'splash';
+        let isLoaded = false;
+        let isShowing = false;
+        let countdownInterval = null;
+
+        const adDisplay = document.getElementById('adDisplay');
+        const loadBtn = document.getElementById('loadBtn');
+        const showBtn = document.getElementById('showBtn');
+        const infoType = document.getElementById('infoType');
+        const infoStatus = document.getElementById('infoStatus');
+        const infoEcpm = document.getElementById('infoEcpm');
+        const infoPlatform = document.getElementById('infoPlatform');
+
+        // Ad type selector
+        document.querySelectorAll('.ad-type-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.ad-type-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                currentType = btn.dataset.type;
+                updateAdDisplay();
+                resetState();
+            });
+        });
+
+        // Load ad
+        loadBtn.addEventListener('click', () => {
+            loadBtn.disabled = true;
+            infoStatus.textContent = '加载中...';
+            
+            setTimeout(() => {
+                isLoaded = true;
+                showBtn.disabled = false;
+                loadBtn.disabled = false;
+                infoStatus.textContent = '加载成功';
+                infoEcpm.textContent = `¥${(Math.random() * 10 + 5).toFixed(2)}`;
+                const platforms = ['穿山甲', '百度', '优量汇', '快手'];
+                infoPlatform.textContent = platforms[Math.floor(Math.random() * platforms.length)];
+            }, 1500);
+        });
+
+        // Show ad
+        showBtn.addEventListener('click', () => {
+            if (!isLoaded) return;
+            
+            isShowing = true;
+            showBtn.disabled = true;
+            adDisplay.classList.remove('hidden');
+            infoStatus.textContent = '展示中';
+            
+            if (adTypes[currentType].hasCountdown) {
+                startCountdown();
+            } else {
+                setTimeout(() => {
+                    closeAd();
+                }, 3000);
+            }
+        });
+
+        function updateAdDisplay() {
+            const type = adTypes[currentType];
+            adDisplay.innerHTML = `
+                <div>
+                    <div style="font-size: 4rem; margin-bottom: 1rem;">${type.icon}</div>
+                    <h2>${type.name}</h2>
+                    <p style="opacity: 0.9; margin-top: 1rem;">${type.desc}</p>
+                    ${type.hasCountdown ? '<div style="margin-top: 2rem; font-size: 3rem;" id="countdown">5</div>' : ''}
+                </div>
+            `;
+            infoType.textContent = type.name;
+        }
+
+        function startCountdown() {
+            let count = 5;
+            const countdownEl = document.getElementById('countdown');
+            
+            countdownInterval = setInterval(() => {
+                count--;
+                countdownEl.textContent = count;
+                
+                if (count <= 0) {
+                    clearInterval(countdownInterval);
+                    closeAd();
+                }
+            }, 1000);
+        }
+
+        function closeAd() {
+            adDisplay.classList.add('hidden');
+            isShowing = false;
+            showBtn.disabled = false;
+            infoStatus.textContent = '已关闭';
+            if (countdownInterval) {
+                clearInterval(countdownInterval);
+            }
+        }
+
+        function resetState() {
+            isLoaded = false;
+            isShowing = false;
+            showBtn.disabled = true;
+            infoStatus.textContent = '未加载';
+            infoEcpm.textContent = '--';
+            infoPlatform.textContent = '--';
+            adDisplay.classList.add('hidden');
+        }
+    </script>
+</body>
+</html>
